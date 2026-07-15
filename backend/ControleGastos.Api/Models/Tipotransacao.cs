@@ -1,0 +1,8 @@
+namespace ControleGastos.Api.Models;
+
+public enum TipoTransacao
+{
+    Receita,
+    Despesa
+    
+}

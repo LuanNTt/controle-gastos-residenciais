@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Luan\\Documents\\Projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj": {}
+    "C:\\Users\\Luan\\Documents\\projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Luan\\Documents\\Projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj": {
+    "C:\\Users\\Luan\\Documents\\projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Luan\\Documents\\Projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj",
+        "projectUniqueName": "C:\\Users\\Luan\\Documents\\projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj",
         "projectName": "ControleGastos.Api",
-        "projectPath": "C:\\Users\\Luan\\Documents\\Projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj",
+        "projectPath": "C:\\Users\\Luan\\Documents\\projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\ControleGastos.Api.csproj",
         "packagesPath": "C:\\Users\\Luan\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Luan\\Documents\\Projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\obj\\",
+        "outputPath": "C:\\Users\\Luan\\Documents\\projetos\\controle-gastos-residenciais\\backend\\ControleGastos.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Luan\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -43,6 +43,16 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.6.2, )"
