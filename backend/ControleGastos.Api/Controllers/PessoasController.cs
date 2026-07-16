@@ -1,16 +1,38 @@
-using Microsoft.AspNetCore.Mvc; // Importa as ferramentas do AspNet voltadas para o Controller
+using ControleGastos.Api.DTOs;
+using ControleGastos.Api.Services;
+using Microsoft.AspNetCore.Mvc;
 
-namespace ControleGastos.Api.controllers;  // Boas práticas de organização de código, separando por pastas e namespaces.
+namespace ControleGastos.Api.Controllers;
 
-[ApiController] // A classe que será criada é um controller de API
-[Route("api/pessoas")] // Define a rota de acesso para o controller, no caso, api/pessoas
-public class PessoasController : ControllerBase // Crio a classe extendida de ControllerBase, que é a classe base para controllers de API
-
+[ApiController]
+[Route("api/pessoas")]
+public class PessoasController : ControllerBase
 {
-    [HttpGet] // Define que o método Listar será acessado via GET, ou seja, quando alguém acessar a rota api/pessoas, o método Listar será chamado.
-    public IActionResult Listar() // IactionResult é um retorno que permite OK, notfound, Badrequest. O modo mais simples de retornar uma resposta HTTP.     
+    private readonly IPessoaService _pessoaService;
+
+    public PessoasController(IPessoaService pessoaService)
     {
-        return Ok ("Aqui vai a lista de pessoas!");
+        _pessoaService = pessoaService;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<PessoaResponseDto>>> Listar()
+    {
+        var pessoas = await _pessoaService.ListarAsync();
+        return Ok(pessoas);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<PessoaResponseDto>> Criar([FromBody] PessoaCreateDto dto)
+    {
+        var pessoaCriada = await _pessoaService.CriarAsync(dto);
+        return CreatedAtAction(nameof(Listar), new { id = pessoaCriada.Id }, pessoaCriada);
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Deletar(Guid id)
+    {
+        await _pessoaService.DeletarAsync(id);
+        return NoContent();
     }
 }
-
