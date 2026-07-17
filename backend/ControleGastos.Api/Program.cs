@@ -26,9 +26,22 @@ builder.Services.AddScoped<IPessoaService, PessoaService>();
 builder.Services.AddScoped<ITransacaoService, TransacaoService>();
 builder.Services.AddScoped<ITotaisService, TotaisService>();
 
+const string PoliticaCors = "PermitirFrontend";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(PoliticaCors, policy =>
+    {
+        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionMiddleware>();
+
+app.UseCors(PoliticaCors);
 
 using (var scope = app.Services.CreateScope())
 {
